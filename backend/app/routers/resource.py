@@ -94,5 +94,10 @@ def create_entry(module: str, payload: EntryPayload) -> ActionResult:
 @router.post("/{module}/{entry_id}/actions", response_model=ActionResult)
 def run_action(module: str, entry_id: int, payload: ActionPayload) -> ActionResult:
     service = require_service(module)
-    entry, message = service.run_action(entry_id, payload.action.strip())
+    # 结构化动作参数：优先 values，同时兼容把班次/封箱号等字段平铺在 body 上的调用。
+    values: dict[str, Any] = dict(payload.values or {})
+    for key, value in payload.model_dump(exclude={"action", "remark", "values"}).items():
+        if value is not None:
+            values.setdefault(key, value)
+    entry, message = service.run_action(entry_id, payload.action.strip(), values, payload.remark)
     return ActionResult(ok=entry is not None, message=message, entry=entry)

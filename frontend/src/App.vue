@@ -3,7 +3,7 @@
     <aside class="app-side">
       <h1 class="app-title">婚庆策划执行平台</h1>
       <nav class="nav-list">
-        <RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item">
+        <RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item" :data-testid="`nav-${item.path.slice(1)}`">
           {{ item.label }}
         </RouterLink>
       </nav>
@@ -18,5 +18,5 @@
 </template>
 
 <script setup lang="ts">
-const navItems = [{ label: "运营概览", path: "/" }, { label: "婚礼方案", path: "/proposal" }, { label: "场地面审", path: "/venue" }, { label: "供应商报价", path: "/vendor_quote" }, { label: "流程彩排", path: "/runway" }, { label: "费用管控", path: "/cost_control" }, { label: "宾客名册", path: "/guest_list" }, { label: "仪式流程", path: "/ceremony_flow" }, { label: "餐饮桌次", path: "/catering" }, { label: "布置工程", path: "/decoration" }, { label: "礼服试穿", path: "/dress_fitting" }, { label: "妆发造型", path: "/makeup" }, { label: "摄影录像", path: "/photo_video" }, { label: "演出节目", path: "/entertainment" }, { label: "婚车调度", path: "/transport" }, { label: "应急预案", path: "/emergency" }, { label: "排期统筹", path: "/rehearsal_schedule" }, { label: "合同管理", path: "/contract" }, { label: "善后收尾", path: "/post_wedding" }]
+const navItems = [{ label: "运营概览", path: "/" }, { label: "婚礼方案", path: "/proposal" }, { label: "场地面审", path: "/venue" }, { label: "供应商报价", path: "/vendor_quote" }, { label: "流程彩排", path: "/runway" }, { label: "费用管控", path: "/cost_control" }, { label: "宾客名册", path: "/guest_list" }, { label: "仪式流程", path: "/ceremony_flow" }, { label: "餐饮桌次", path: "/catering" }, { label: "布置工程", path: "/decoration" }, { label: "礼服试穿", path: "/dress_fitting" }, { label: "随车交接", path: "/dress_handover" }, { label: "妆发造型", path: "/makeup" }, { label: "摄影录像", path: "/photo_video" }, { label: "演出节目", path: "/entertainment" }, { label: "婚车调度", path: "/transport" }, { label: "应急预案", path: "/emergency" }, { label: "排期统筹", path: "/rehearsal_schedule" }, { label: "合同管理", path: "/contract" }, { label: "善后收尾", path: "/post_wedding" }]
 </script>

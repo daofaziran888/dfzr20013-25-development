@@ -15,6 +15,12 @@
       </div>
     </header>
 
+    <HandoverConsole
+      v-if="meta.key === 'dress_fitting' || meta.key === 'transport'"
+      embedded
+      @changed="reload"
+    />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -104,6 +110,7 @@ import {
   runAction as applyAction,
 } from '@/api/backend-service'
 import type { EntryRow } from '@/data/types'
+import HandoverConsole from '@/components/HandoverConsole.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)

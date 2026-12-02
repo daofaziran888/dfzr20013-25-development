@@ -12,6 +12,7 @@ from app.services.ceremony_flow import CeremonyFlowService
 from app.services.catering import CateringService
 from app.services.decoration import DecorationService
 from app.services.dress_fitting import DressFittingService
+from app.services.handover import DressHandoverService
 from app.services.makeup import MakeupService
 from app.services.photo_video import PhotoVideoService
 from app.services.entertainment import EntertainmentService
@@ -32,6 +33,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "catering": CateringService(),
     "decoration": DecorationService(),
     "dress_fitting": DressFittingService(),
+    "dress_handover": DressHandoverService(),
     "makeup": MakeupService(),
     "photo_video": PhotoVideoService(),
     "entertainment": EntertainmentService(),
